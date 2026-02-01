@@ -1,0 +1,9 @@
+node_modules/
+.env
+reports/
+allure-results/
+.nyc_output/
+coverage/
+.vscode/
+.DS_Store
+**/node_modules

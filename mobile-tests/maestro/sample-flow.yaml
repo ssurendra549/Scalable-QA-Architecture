@@ -1,0 +1,8 @@
+# Maestro sample flow (placeholder)
+# Replace with real instrumentation for iOS/Android apps
+steps:
+  - tap: { id: "login_button" }
+  - fill: { id: "email_input", text: "alice@example.com" }
+  - fill: { id: "password_input", text: "password123" }
+  - tap: { id: "submit_button" }
+  - assert: { id: "welcome_message", text: "Welcome" }

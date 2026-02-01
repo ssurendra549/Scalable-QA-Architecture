@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice Example",
+      "email": "alice@example.com",
+      "token": "token-alice-0001"
+    },
+    {
+      "id": 2,
+      "name": "Bob Example",
+      "email": "bob@example.com",
+      "token": "token-bob-0002"
+    }
+  ]
+}

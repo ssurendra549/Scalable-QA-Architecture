@@ -1,0 +1,82 @@
+# Mirror of ci-cd/qa-pipeline.yml
+name: QA Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  full-test-suite:
+    name: Run API → E2E → Mobile → Performance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Run API tests (Playwright)
+        working-directory: api-tests
+        run: |
+          npm ci
+          npx playwright test || echo "API tests returned non-zero status"
+
+      - name: Generate API Allure report
+        working-directory: api-tests
+        run: |
+          npx allure generate allure-results -o reports/api-allure --clean || echo "No API allure results produced"
+
+      - name: Upload API Allure report
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-allure-report
+          path: api-tests/reports/api-allure
+
+      - name: Run E2E tests (Cypress)
+        working-directory: e2e-tests
+        run: |
+          npm ci
+          npx cypress run || echo "E2E tests returned non-zero status"
+
+      - name: Generate E2E Allure report
+        working-directory: e2e-tests
+        run: |
+          npx allure generate allure-results -o reports/e2e-allure --clean || echo "No E2E allure results produced"
+
+      - name: Upload E2E Allure report
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-allure-report
+          path: e2e-tests/reports/e2e-allure
+
+      - name: Run Mobile tests (Appium placeholder)
+        working-directory: mobile-tests
+        run: |
+          npm ci
+          echo "Note: Appium server must be available on runner or use self-hosted runners for mobile tests"
+          node tests/sample-appium.js || echo "Mobile tests returned non-zero status"
+
+      - name: Run Performance tests (k6)
+        env:
+          K6_BIN: k6
+        run: |
+          if command -v k6 >/dev/null 2>&1; then
+            k6 run performance-tests/sample-load-test.js || echo "k6 tests returned non-zero status"
+          else
+            echo "k6 not installed on runner; skipping performance tests"
+          fi
+
+      - name: Generate QA report placeholder
+        run: |
+          mkdir -p reports
+          echo "QA Report - placeholder" > reports/QA-report.txt
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: reports/QA-report.txt

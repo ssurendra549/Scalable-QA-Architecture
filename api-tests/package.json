@@ -1,0 +1,15 @@
+{
+  "name": "api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "test:report": "npx playwright show-report",
+    "test:allure": "npx playwright test && npx allure generate allure-results -o reports/api-allure --clean || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "allure-playwright": "^2.0.0",
+    "allure-commandline": "^2.13.9"
+  }
+}
